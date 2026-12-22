@@ -269,7 +269,7 @@ certificateForm?.addEventListener("submit", (event) => {
 
 // Відповідь з Apps Script
 window.addEventListener("message", (event) => {
-  if (!requestInProgress || !/^https:\/\/(?:script\.google\.com|(?:[a-z0-9-]+\.)?script\.googleusercontent\.com)$/.test(event.origin)) return;
+  if (!requestInProgress || !/^https:\/\/(?:script\.google\.com|(?:[a-z0-9-]+[.-])?script\.googleusercontent\.com)$/.test(event.origin)) return;
   const data = event.data;
 
   if (
