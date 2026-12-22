@@ -318,6 +318,47 @@
                   </p>
                 </div>
 
+                <div
+                  class="certificate-field certificate-photos"
+                  id="certificatePhotos"
+                >
+                  <label for="notesPhotos"
+                    >Фотографії конспекту <span>*</span></label
+                  >
+                  <label class="certificate-photo-picker" for="notesPhotos">
+                    <i
+                      class="fa-solid fa-cloud-arrow-up"
+                      aria-hidden="true"
+                    ></i>
+                    <strong>Обрати фотографії</strong>
+                    <small>JPG, PNG, WEBP · від 1 до 10 фото</small>
+                    <input
+                      id="notesPhotos"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      multiple
+                      aria-describedby="notesHint notesError"
+                    />
+                  </label>
+                  <p id="notesHint" class="certificate-field__hint">
+                    Завантажте всі сторінки конспекту. До 15 МБ на оригінальне
+                    фото.
+                  </p>
+                  <p
+                    id="notesCount"
+                    class="certificate-field__hint"
+                    aria-live="polite"
+                  >
+                    0 / 10 фото
+                  </p>
+                  <p
+                    id="notesError"
+                    class="certificate-photo-error"
+                    role="alert"
+                  ></p>
+                  <div id="notesPreview" class="certificate-photo-grid"></div>
+                </div>
+
                 <label class="certificate-consent">
                   <input id="consent" type="checkbox" required />
                   <span class="certificate-consent__box" aria-hidden="true">
@@ -326,7 +367,8 @@
 
                   <span>
                     Підтверджую правильність введених даних та погоджуюсь на їх
-                    обробку для оформлення сертифікату.
+                    обробку, включно з фотографіями конспекту, для перевірки
+                    заявки та оформлення сертифікату.
                   </span>
                 </label>
 
@@ -351,7 +393,8 @@
                 <i class="fa-solid fa-shield-halved"></i>
                 <p>
                   Дані використовуються лише для ідентифікації учасника та
-                  формування заявки на сертифікат.
+                  формування заявки на сертифікат. Фото конспекту передаються
+                  адміністраторам для перевірки.
                 </p>
               </div>
             </section>

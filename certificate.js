@@ -47,6 +47,67 @@ const submitFrame = document.getElementById("certificateSubmitFrame");
 let requestInProgress = false;
 let responseTimeout = null;
 
+
+// Конспект: локальний вибір, попередній перегляд та стиснення.
+const notesInput = document.getElementById("notesPhotos");
+const notesPreview = document.getElementById("notesPreview");
+const notesCount = document.getElementById("notesCount");
+const notesError = document.getElementById("notesError");
+const notesSection = document.getElementById("certificatePhotos");
+let notes = [];
+function renderNotes() {
+  notesPreview.replaceChildren();
+  notesCount.textContent = `${notes.length} / 10 фото`;
+  notes.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "certificate-photo-item";
+    const img = document.createElement("img");
+    img.src = item.url; img.alt = `Сторінка конспекту ${index + 1}`;
+    const remove = document.createElement("button");
+    remove.type = "button"; remove.textContent = "×";
+    remove.setAttribute("aria-label", `Видалити фото ${index + 1}`);
+    remove.disabled = requestInProgress;
+    remove.onclick = () => {
+      if (requestInProgress) return;
+      URL.revokeObjectURL(item.url); notes.splice(index, 1); renderNotes();
+    };
+    const caption = document.createElement("small"); caption.textContent = `Фото ${index + 1}`;
+    card.append(img, remove, caption); notesPreview.append(card);
+  });
+}
+notesInput.addEventListener("change", () => {
+  const errors = [];
+  for (const file of notesInput.files) {
+    if (notes.length >= 10) { errors.push("Максимум 10 фотографій."); break; }
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 15 * 1024 * 1024 || !file.size) {
+      errors.push(`Файл ${file.name} не підтримується або перевищує 15 МБ.`); continue;
+    }
+    if (notes.some(x => x.file.name === file.name && x.file.size === file.size && x.file.lastModified === file.lastModified)) continue;
+    notes.push({file, url: URL.createObjectURL(file)});
+  }
+  notesInput.value = ""; notesError.textContent = errors.join(" ");
+  notesSection.classList.remove("is-invalid"); renderNotes();
+});
+async function encodeNote(item, index) {
+  const img = new Image();
+  img.src = item.url;
+  await img.decode();
+  const canvas = document.createElement("canvas");
+  const scale = Math.min(1, 2200 / Math.max(img.naturalWidth, img.naturalHeight));
+  canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+  canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  let data = canvas.toDataURL("image/jpeg", .86);
+  for (const quality of [.76, .66, .56]) {
+    if (data.length <= 1400000) break;
+    data = canvas.toDataURL("image/jpeg", quality);
+  }
+  if (data.length > 1400000 || !data.startsWith("data:image/jpeg;base64,")) throw new Error("Не вдалося стиснути фото. Оберіть менше зображення.");
+  return {name: `photo_${index + 1}.jpg`, mimeType: "image/jpeg", base64: data.split(",")[1]};
+}
+
 function showResult(message, type = "info") {
   if (!result) return;
   result.className = `certificate-result is-visible is-${type}`;
@@ -55,6 +116,8 @@ function showResult(message, type = "info") {
 
 function setLoading(isLoading) {
   requestInProgress = isLoading;
+  notesInput.disabled = isLoading;
+  renderNotes();
 
   if (!submitButton) return;
 
@@ -118,6 +181,13 @@ function validateCertificateForm() {
     return false;
   }
 
+  if (!notes.length) {
+    notesSection.classList.add("is-invalid");
+    notesError.textContent = "Додайте хоча б одну фотографію конспекту.";
+    notesInput.focus();
+    return false;
+  }
+
   if (!consent?.checked) {
     consent?.focus();
     showResult(
@@ -130,7 +200,7 @@ function validateCertificateForm() {
   return true;
 }
 
-function sendCertificateRequest() {
+async function sendCertificateRequest() {
   if (!certificateForm || !submitFrame || requestInProgress) return;
 
   const postForm = document.createElement("form");
@@ -147,6 +217,19 @@ function sendCertificateRequest() {
     email: certificateForm.elements.email.value.trim(),
     eventName: certificateForm.elements.eventName.value.trim(),
   };
+
+  setLoading(true);
+  showResult("Готуємо фотографії конспекту…", "info");
+  try {
+    const photos = [];
+    for (let i = 0; i < notes.length; i++) photos.push(await encodeNote(notes[i], i));
+    fields.notesPhotos = JSON.stringify(photos);
+    if (fields.notesPhotos.length > 12000000) throw new Error("Загальний розмір фото завеликий. Оберіть менші фотографії.");
+  } catch (error) {
+    setLoading(false);
+    showResult(escapeHtml(error.message || "Не вдалося обробити фото."), "error");
+    return;
+  }
 
   Object.entries(fields).forEach(([name, value]) => {
     const input = document.createElement("input");
@@ -169,8 +252,8 @@ function sendCertificateRequest() {
 
   responseTimeout = setTimeout(() => {
     setLoading(false);
-    showResult("Сервіс не відповів вчасно. Спробуйте ще раз.", "error");
-  }, 20000);
+    showResult("Сервіс не підтвердив отримання заявки. Перед повторним надсиланням уточніть її статус у адміністратора.", "error");
+  }, 120000);
 
   postForm.submit();
   postForm.remove();
@@ -186,6 +269,7 @@ certificateForm?.addEventListener("submit", (event) => {
 
 // Відповідь з Apps Script
 window.addEventListener("message", (event) => {
+  if (!requestInProgress || !/^https:\/\/(?:script\.google\.com|(?:[a-z0-9-]+\.)?script\.googleusercontent\.com)$/.test(event.origin)) return;
   const data = event.data;
 
   if (
@@ -212,6 +296,8 @@ window.addEventListener("message", (event) => {
 
     showResult(`Заявку успішно створено.${number}`, "success");
     certificateForm.reset();
+    notes.forEach(item => URL.revokeObjectURL(item.url));
+    notes = []; notesError.textContent = ""; renderNotes();
     return;
   }
 
