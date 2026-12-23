@@ -55,6 +55,57 @@ const notesCount = document.getElementById("notesCount");
 const notesError = document.getElementById("notesError");
 const notesSection = document.getElementById("certificatePhotos");
 let notes = [];
+const eventSelect = document.getElementById("eventName");
+let eventsReady = false;
+function requiresNotes() {
+  return eventSelect.selectedOptions[0]?.dataset.type?.trim().toLowerCase() === "автовебінар";
+}
+function syncNotes() {
+  const needed = requiresNotes();
+  notesSection.hidden = !needed;
+  document.getElementById("notesConsent").hidden = !needed;
+  document.getElementById("notesPrivacy").hidden = !needed;
+  notesInput.disabled = !needed || requestInProgress;
+  if (!needed) {
+    notes.forEach(item => URL.revokeObjectURL(item.url));
+    notes = []; notesInput.value = ""; notesError.textContent = "";
+    notesSection.classList.remove("is-invalid"); renderNotes();
+  }
+}
+eventSelect.addEventListener("change", syncNotes);
+const trustedGoogleOrigin = origin => /^https:\/\/(?:script\.google\.com|(?:[a-z0-9-]+[.-])?script\.googleusercontent\.com)$/.test(origin);
+function loadEvents() {
+  const frame = document.createElement("iframe");
+  frame.hidden = true;
+  const timer = setTimeout(() => {
+    window.removeEventListener("message", receive);
+    frame.remove();
+    showResult("Не вдалося завантажити заходи. Оновіть сторінку.", "error");
+  }, 30000);
+  function receive(event) {
+    if (!trustedGoogleOrigin(event.origin) || event.data?.type !== "certificate-events" || !Array.isArray(event.data.payload)) return;
+    clearTimeout(timer);
+    window.removeEventListener("message", receive);
+    frame.remove();
+    eventSelect.replaceChildren(new Option("Оберіть вебінар або курс", "", true, true));
+    eventSelect.options[0].disabled = true;
+    for (const item of event.data.payload) {
+      if (!item || typeof item.name !== "string" || typeof item.type !== "string") continue;
+      const option = new Option(item.name, item.name);
+      option.dataset.type = item.type;
+      eventSelect.add(option);
+    }
+    eventsReady = eventSelect.options.length > 1;
+    eventSelect.disabled = !eventsReady;
+    submitButton.disabled = !eventsReady;
+    syncNotes();
+    if (!eventsReady) showResult("Наразі немає доступних заходів.", "info");
+  }
+  window.addEventListener("message", receive);
+  frame.src = GOOGLE_APPS_SCRIPT_URL + "?action=events";
+  document.body.appendChild(frame);
+}
+
 function renderNotes() {
   notesPreview.replaceChildren();
   notesCount.textContent = `${notes.length} / 10 фото`;
@@ -116,12 +167,13 @@ function showResult(message, type = "info") {
 
 function setLoading(isLoading) {
   requestInProgress = isLoading;
-  notesInput.disabled = isLoading;
+  eventSelect.disabled = isLoading || !eventsReady;
+  notesInput.disabled = isLoading || !requiresNotes();
   renderNotes();
 
   if (!submitButton) return;
 
-  submitButton.disabled = isLoading;
+  submitButton.disabled = isLoading || !eventsReady;
 
   const label = submitButton.querySelector("span");
 
@@ -139,7 +191,7 @@ function clearValidation() {
 }
 
 function validateCertificateForm() {
-  if (!certificateForm) return false;
+  if (!certificateForm || !eventsReady || requestInProgress) return false;
 
   clearValidation();
 
@@ -181,7 +233,7 @@ function validateCertificateForm() {
     return false;
   }
 
-  if (!notes.length) {
+  if (requiresNotes() && !notes.length) {
     notesSection.classList.add("is-invalid");
     notesError.textContent = "Додайте хоча б одну фотографію конспекту.";
     notesInput.focus();
@@ -218,13 +270,14 @@ async function sendCertificateRequest() {
     eventName: certificateForm.elements.eventName.value.trim(),
   };
 
+  const needsPhotos = requiresNotes();
   setLoading(true);
-  showResult("Готуємо фотографії конспекту…", "info");
+  if (needsPhotos) showResult("Готуємо фотографії конспекту…", "info");
   try {
     const photos = [];
-    for (let i = 0; i < notes.length; i++) photos.push(await encodeNote(notes[i], i));
-    fields.notesPhotos = JSON.stringify(photos);
-    if (fields.notesPhotos.length > 12000000) throw new Error("Загальний розмір фото завеликий. Оберіть менші фотографії.");
+    for (let i = 0; needsPhotos && i < notes.length; i++) photos.push(await encodeNote(notes[i], i));
+    if (needsPhotos) fields.notesPhotos = JSON.stringify(photos);
+    if (fields.notesPhotos && fields.notesPhotos.length > 12000000) throw new Error("Загальний розмір фото завеликий. Оберіть менші фотографії.");
   } catch (error) {
     setLoading(false);
     showResult(escapeHtml(error.message || "Не вдалося обробити фото."), "error");
@@ -296,6 +349,7 @@ window.addEventListener("message", (event) => {
 
     showResult(`Заявку успішно створено.${number}`, "success");
     certificateForm.reset();
+    syncNotes();
     notes.forEach(item => URL.revokeObjectURL(item.url));
     notes = []; notesError.textContent = ""; renderNotes();
     return;
@@ -320,3 +374,5 @@ certificateForm?.addEventListener("input", (event) => {
     event.target.classList.remove("is-invalid");
   }
 });
+
+loadEvents();

@@ -1270,3 +1270,6 @@
 .certificate-photos.is-invalid .certificate-photo-picker {border-color:#a74848}
 .certificate-result.is-success {background:rgba(122,138,107,.12);color:#536149;border:1px solid rgba(122,138,107,.25)}
 @media(max-width:420px){.certificate-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Умовні поля конспекту */
+#certificatePhotos[hidden], #notesConsent[hidden], #notesPrivacy[hidden] { display: none !important; }

@@ -19,7 +19,7 @@
     <!-- Використовуємо основні стилі твого сайту -->
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="media.css" />
-    <link rel="stylesheet" href="certificate.css" />
+    <link rel="stylesheet" href="certificate.css?v=17" />
   </head>
 
   <body class="certificate-page">
@@ -227,89 +227,8 @@
                   >
                     <i class="fa-solid fa-graduation-cap"></i>
 
-                    <select id="eventName" name="eventName" required>
-                      <option value="" selected disabled>
-                        Оберіть вебінар або курс
-                      </option>
-
-                      <option value="Основи травмофокусованої терапії">
-                        Основи травмофокусованої терапії
-                      </option>
-
-                      <!-- <option
-                        value="Коли їжа стає проблемою: що психологу потрібно знати про розлади харчової поведінки"
-                      >
-                        Коли їжа стає проблемою: що психологу потрібно знати про
-                        розлади харчової поведінки
-                      </option> -->
-
-                      <!-- <option
-                        value="Коли сімейні конфлікти стають дитячими симптомами"
-                      >
-                        Коли сімейні конфлікти стають дитячими симптомами
-                      </option> -->
-
-                      <!-- <option
-                        value="Сексологія без міфів: перші кроки психолога в роботі з інтимними запитами"
-                      >
-                        Сексологія без міфів: перші кроки психолога в роботі з
-                        інтимними запитами
-                      </option> -->
-
-                      <!-- <option
-                        value="Підлітковий супротив в онлайн консультуванні"
-                      >
-                        Підлітковий супротив в онлайн консультуванні
-                      </option> -->
-
-                      <!-- <option
-                        value="10 помилок психолога на першій консультації"
-                      >
-                        10 помилок психолога на першій консультації
-                      </option> -->
-
-                      <!-- <option
-                        value="Право в роботі психолога: як працювати без юридичних ризиків"
-                      >
-                        Право в роботі психолога: як працювати без юридичних
-                        ризиків
-                      </option> -->
-
-                      <!-- <option
-                        value="Код дитинства: як зрозуміти поведінку клієнта через його дитячий досвід"
-                      >
-                        Код дитинства: як зрозуміти поведінку клієнта через його
-                        дитячий досвід
-                      </option> -->
-                      <!-- <option value="5 важливих навичок психолога">
-                        5 важливих навичок психолога
-                      </option> -->
-
-                      <!-- <option
-                        value="Які теоретичні знання та практичні навички необхідні психологу для початку практики"
-                      >
-                        Які теоретичні знання та практичні навички необхідні
-                        психологу для початку практики
-                      </option> -->
-                      <!-- 
-                      <option value="Англійська мова для психологів">
-                        Англійська мова для психологів
-                      </option>
-
-                      <option value="Основи психологічного консультування">
-                        Основи психологічного консультування
-                      </option>
-
-                      <option
-                        value="Перші клієнти на прийомі у психолога: що робити, коли складно"
-                      >
-                        Перші клієнти на прийомі у психолога: що робити, коли
-                        складно
-                      </option>
-
-                      <option value="Сімейна психологія">
-                        Сімейна психологія
-                      </option> -->
+                    <select id="eventName" name="eventName" required disabled>
+                      <option value="" selected disabled>Завантажуємо заходи…</option>
                     </select>
                   </div>
 
@@ -320,7 +239,7 @@
 
                 <div
                   class="certificate-field certificate-photos"
-                  id="certificatePhotos"
+                  id="certificatePhotos" hidden
                 >
                   <label for="notesPhotos"
                     >Фотографії конспекту <span>*</span></label
@@ -333,7 +252,7 @@
                     <strong>Обрати фотографії</strong>
                     <small>JPG, PNG, WEBP · від 1 до 10 фото</small>
                     <input
-                      id="notesPhotos"
+                      id="notesPhotos" disabled
                       type="file"
                       accept="image/jpeg,image/png,image/webp"
                       multiple
@@ -367,13 +286,13 @@
 
                   <span>
                     Підтверджую правильність введених даних та погоджуюсь на їх
-                    обробку, включно з фотографіями конспекту, для перевірки
+                    обробку<span id="notesConsent" hidden>, включно з фотографіями конспекту</span>, для перевірки
                     заявки та оформлення сертифікату.
                   </span>
                 </label>
 
                 <button
-                  id="certificateSubmit"
+                  id="certificateSubmit" disabled
                   class="certificate-submit"
                   type="submit"
                 >
@@ -393,8 +312,7 @@
                 <i class="fa-solid fa-shield-halved"></i>
                 <p>
                   Дані використовуються лише для ідентифікації учасника та
-                  формування заявки на сертифікат. Фото конспекту передаються
-                  адміністраторам для перевірки.
+                  формування заявки на сертифікат. <span id="notesPrivacy" hidden>Фото конспекту передаються адміністраторам для перевірки.</span>
                 </p>
               </div>
             </section>
@@ -448,6 +366,6 @@
       style="display: none"
     ></iframe>
 
-    <script src="certificate.js"></script>
+    <script src="certificate.js?v=17"></script>
   </body>
 </html>
