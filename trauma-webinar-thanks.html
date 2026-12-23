@@ -73,6 +73,25 @@
     .btn:hover { background: var(--sage-dark); transform: translateY(-2px); }
     .btn i { font-size: 22px; }
 
+    .steps { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 28px 0 26px; font-size: 14px; color: var(--muted); }
+    .st { display: inline-flex; align-items: center; gap: 8px; }
+    .st span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-family: "HelveticaBold", Arial, sans-serif; font-size: 13px; }
+    .st.done span { background: var(--sage-soft); color: var(--sage-dark); }
+    .st.now { color: var(--ink); font-family: "HelveticaBold", Arial, sans-serif; }
+    .st.now span { background: var(--sage); color: #fff; box-shadow: 0 0 0 5px rgba(122,138,107,.18); }
+    .st-line { width: 46px; height: 2px; background: var(--line); }
+    .lead { font-size: 21px !important; color: var(--ink) !important; margin-bottom: 14px !important; }
+    .gets { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 600px; margin: 16px auto 0; text-align: left; }
+    .gets li { display: flex; align-items: center; gap: 12px; background: var(--bg); border-radius: 14px; padding: 12px 16px; font-size: 16px; }
+    .gets i { color: var(--sage); font-size: 17px; width: 20px; text-align: center; }
+    .btn-big { width: 100%; max-width: 560px; padding: 26px 30px !important; font-size: 26px !important; letter-spacing: .01em; margin-top: 8px !important; animation: pulse 2.2s ease-in-out infinite; }
+    .btn-big i { font-size: 28px !important; }
+    .btn-big .arr { font-size: 22px !important; transition: transform .2s; }
+    .btn-big:hover .arr { transform: translateX(4px); }
+    @keyframes pulse { 0%,100% { box-shadow: 0 10px 24px rgba(88,105,76,.25), 0 0 0 0 rgba(122,138,107,.35); } 50% { box-shadow: 0 10px 24px rgba(88,105,76,.25), 0 0 0 12px rgba(122,138,107,0); } }
+    .gets-title { margin-top: 30px !important; }
+    .hint { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
     .help { margin-top: 32px; padding-top: 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
     .help a { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--sage-dark); font-family: "HelveticaBold", Arial, sans-serif; border: 1px solid var(--line); border-radius: 999px; padding: 9px 18px; transition: border-color .2s; }
     .help a:hover { border-color: var(--sage); }
@@ -86,6 +105,13 @@
       .card { padding: 40px 22px; border-radius: 28px; }
       .text { font-size: 17px; }
       .btn { width: 100%; padding: 18px 20px; font-size: 16px; }
+      .btn-big { font-size: 21px !important; padding: 22px 16px !important; gap: 10px !important; white-space: nowrap; }
+      .btn-big i { font-size: 22px !important; }
+      .btn-big .arr { font-size: 18px !important; }
+      .gets { grid-template-columns: 1fr; }
+      .lead { font-size: 19px !important; }
+      .steps { font-size: 13px; gap: 8px; }
+      .st-line { width: 20px; }
     }
   </style>
 </head>
@@ -107,18 +133,29 @@
         <h1>Дякуємо за реєстрацію!</h1>
         <div class="webinar">Основи травмофокусованої терапії</div>
 
-        <div class="chips">
-          <span class="chip"><i class="fa-solid fa-calendar-days"></i><span><b>21 грудня 2026</b></span></span>
-          <span class="chip"><i class="fa-solid fa-clock"></i>17:00–19:00 (Київ)</span>
+        <div class="steps">
+          <div class="st done"><span><i class="fa-solid fa-check"></i></span>Оплата</div>
+          <div class="st-line"></div>
+          <div class="st now"><span>2</span>Підтвердження в Telegram</div>
         </div>
 
-        <p class="text">Вашу участь у вебінарі успішно підтверджено! Вебінар відбудеться <b>21 грудня 2026 року</b> з <b>17:00 до 19:00</b>. Натисніть кнопку нижче, щоб приєднатися до Telegram-групи учасників. Саме там буде опубліковано всю організаційну інформацію, посилання на вебінар, нагадування про його початок та інформацію щодо отримання відеозапису й сертифіката ECTS.</p>
+        <p class="text lead">Залишився один крок — <b>підтвердити участь у&nbsp;<span style="white-space:nowrap">Telegram-боті</span></b>.</p>
+        <a class="btn btn-big js-bot" href="https://t.me/Essenceofcounselingbot?start=6b2404eaa05b4f345b0ebb02" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i>Підтвердити участь<i class="fa-solid fa-arrow-right arr"></i></a>
+        <p class="hint">Після переходу натисніть «Старт» (Start) — бот одразу надішле підтвердження.</p>
 
-        <a class="btn" href="https://t.me/Essenceofcounselingbot?start=6b1c47e51bc2332b600f45d6" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i>Отримати доступ до Telegram-групи</a>
+        <p class="text gets-title">Саме там ви отримаєте:</p>
+        <ul class="gets">
+          <li><i class="fa-solid fa-circle-check"></i>підтвердження оплати</li>
+          <li><i class="fa-solid fa-link"></i>посилання на вебінар</li>
+          <li><i class="fa-solid fa-bell"></i>нагадування про початок</li>
+          <li><i class="fa-solid fa-circle-play"></i>запис вебінару</li>
+          <li><i class="fa-solid fa-book-open"></i>практичний гайд</li>
+          <li><i class="fa-solid fa-certificate"></i>інформацію щодо сертифіката ECTS</li>
+        </ul>
 
         <div class="help">
-          Якщо кнопка не відкривається або виникли питання щодо доступу — напишіть нам:<br />
-          <a href="https://ig.me/m/psycourses_iipir" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i>psycourses_iipir</a>
+          Якщо бот не відкривається або виникли питання щодо доступу — напишіть нам:<br />
+          <a href="https://t.me/Essenceofcounselingbot?start=6b2b8fcc413373437d0ff0cb" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i>Технічна підтримка</a>
         </div>
       </div>
     </div>
@@ -126,5 +163,24 @@
 
   <footer>Інститут інноваційної психології і реабілітації «Антистресцентр»</footer>
 
+  <script>
+    // Дата старту = завтрашній день за київським часом, оновлюється автоматично щодня
+    (function () {
+      try {
+        var tz = "Europe/Kyiv";
+        var p = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+        var g = function (t) { return +p.filter(function (x) { return x.type === t; })[0].value; };
+        var d = new Date(Date.UTC(g("year"), g("month") - 1, g("day") + 1, 12));
+        var dm = new Intl.DateTimeFormat("uk-UA", { timeZone: "UTC", day: "numeric", month: "long" }).format(d);
+        var wd = new Intl.DateTimeFormat("uk-UA", { timeZone: "UTC", weekday: "long" }).format(d);
+        document.querySelectorAll(".js-date").forEach(function (el) {
+          el.textContent = el.getAttribute("data-f") === "full" ? dm + ", " + wd : dm;
+        });
+      } catch (e) {}
+    })();
+    document.querySelectorAll(".js-bot").forEach(function (a) {
+      a.addEventListener("click", function () { if (window.fbq) fbq("trackCustom", "GoToTelegramBot", { content_name: "Основи травмофокусованої терапії" }); });
+    });
+  </script>
 </body>
 </html>
