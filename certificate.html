@@ -19,7 +19,7 @@
     <!-- Використовуємо основні стилі твого сайту -->
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="media.css" />
-    <link rel="stylesheet" href="certificate.css?v=17" />
+    <link rel="stylesheet" href="certificate.css?v=18" />
   </head>
 
   <body class="certificate-page">
@@ -217,7 +217,7 @@
                 </div>
 
                 <div class="certificate-field">
-                  <label for="eventName">
+                  <label for="eventPickerButton">
                     Вебінар або курс
                     <span aria-hidden="true">*</span>
                   </label>
@@ -227,9 +227,11 @@
                   >
                     <i class="fa-solid fa-graduation-cap"></i>
 
-                    <select id="eventName" name="eventName" required disabled>
+                    <select id="eventName" name="eventName" hidden disabled>
                       <option value="" selected disabled>Завантажуємо заходи…</option>
                     </select>
+                    <button type="button" id="eventPickerButton" class="event-picker-button" aria-expanded="false" aria-controls="eventPickerList" disabled><span id="eventPickerText">Завантажуємо заходи…</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                    <div id="eventPickerList" class="event-picker-list" role="group" aria-label="Доступні заходи" hidden></div>
                   </div>
 
                   <p class="certificate-field__hint">
@@ -366,6 +368,6 @@
       style="display: none"
     ></iframe>
 
-    <script src="certificate.js?v=17"></script>
+    <script src="certificate.js?v=18"></script>
   </body>
 </html>

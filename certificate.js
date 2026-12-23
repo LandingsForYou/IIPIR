@@ -57,10 +57,47 @@ const notesSection = document.getElementById("certificatePhotos");
 let notes = [];
 const eventSelect = document.getElementById("eventName");
 let eventsReady = false;
+const pickerButton = document.getElementById("eventPickerButton");
+const pickerText = document.getElementById("eventPickerText");
+const pickerList = document.getElementById("eventPickerList");
+function closePicker() { pickerList.hidden = true; pickerButton.setAttribute("aria-expanded", "false"); }
+function syncPicker() {
+  pickerButton.disabled = !eventsReady || requestInProgress;
+  pickerText.textContent = eventSelect.selectedOptions[0]?.textContent || "Оберіть вебінар або курс";
+  pickerList.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.index === String(eventSelect.selectedIndex))));
+  if (pickerButton.disabled) closePicker();
+}
+function buildPicker() {
+  pickerList.replaceChildren();
+  Array.from(eventSelect.options).slice(1).forEach((option, i) => {
+    const button = document.createElement("button");
+    button.type = "button"; button.dataset.index = String(i + 1);
+    const label = document.createElement("span"); label.textContent = option.textContent;
+    const check = document.createElement("i"); check.className = "fa-solid fa-check"; check.setAttribute("aria-hidden", "true");
+    button.append(label, check);
+    button.addEventListener("click", () => {
+      if (requestInProgress) return;
+      eventSelect.selectedIndex = i + 1;
+      eventSelect.dispatchEvent(new Event("change", {bubbles:true}));
+      pickerButton.classList.remove("is-invalid"); closePicker(); pickerButton.focus();
+    });
+    pickerList.append(button);
+  });
+  syncPicker();
+}
+pickerButton.addEventListener("click", () => {
+  if (!pickerList.hidden) return closePicker();
+  pickerList.hidden = false; pickerButton.setAttribute("aria-expanded", "true");
+});
+document.addEventListener("click", e => { if (!pickerButton.parentElement.contains(e.target)) closePicker(); });
+pickerButton.parentElement.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closePicker(); pickerButton.focus(); }
+});
 function requiresNotes() {
   return eventSelect.selectedOptions[0]?.dataset.type?.trim().toLowerCase() === "автовебінар";
 }
 function syncNotes() {
+  syncPicker();
   const needed = requiresNotes();
   notesSection.hidden = !needed;
   document.getElementById("notesConsent").hidden = !needed;
@@ -80,6 +117,7 @@ function loadEvents() {
   const timer = setTimeout(() => {
     window.removeEventListener("message", receive);
     frame.remove();
+    pickerText.textContent = "Не вдалося завантажити заходи";
     showResult("Не вдалося завантажити заходи. Оновіть сторінку.", "error");
   }, 30000);
   function receive(event) {
@@ -91,13 +129,16 @@ function loadEvents() {
     eventSelect.options[0].disabled = true;
     for (const item of event.data.payload) {
       if (!item || typeof item.name !== "string" || typeof item.type !== "string") continue;
-      const option = new Option(item.name, item.name);
+      const type = item.type.trim().toLowerCase();
+      const prefix = type === "вебінар" ? "Вебінар" : "Курс";
+      const option = new Option(`${prefix}: «${item.name.trim()}»`, item.name);
       option.dataset.type = item.type;
       eventSelect.add(option);
     }
     eventsReady = eventSelect.options.length > 1;
     eventSelect.disabled = !eventsReady;
     submitButton.disabled = !eventsReady;
+    buildPicker();
     syncNotes();
     if (!eventsReady) showResult("Наразі немає доступних заходів.", "info");
   }
@@ -168,6 +209,7 @@ function showResult(message, type = "info") {
 function setLoading(isLoading) {
   requestInProgress = isLoading;
   eventSelect.disabled = isLoading || !eventsReady;
+  syncPicker();
   notesInput.disabled = isLoading || !requiresNotes();
   renderNotes();
 
@@ -222,7 +264,7 @@ function validateCertificateForm() {
   }
 
   if (!eventName.value.trim()) {
-    invalidFields.push(eventName);
+    invalidFields.push(pickerButton);
   }
 
   invalidFields.forEach((field) => field.classList.add("is-invalid"));

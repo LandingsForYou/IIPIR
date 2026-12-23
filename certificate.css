@@ -1273,3 +1273,22 @@
 
 /* Умовні поля конспекту */
 #certificatePhotos[hidden], #notesConsent[hidden], #notesPrivacy[hidden] { display: none !important; }
+
+/* Custom event picker — no native iOS popup */
+#eventName[hidden], #eventPickerList[hidden] {display:none!important}
+.event-picker-button {display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:14px 17px 14px 48px;border:1px solid rgba(122,138,107,.25);border-radius:17px;background:#f8f6f1;color:#333;text-align:left;font:inherit;font-size:15px;line-height:1.5;cursor:pointer;box-sizing:border-box}
+.event-picker-button span {flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.event-picker-button i {flex:none;color:#68745f;font-size:12px;transition:transform .2s}
+.event-picker-button[aria-expanded=true] i {transform:rotate(180deg)}
+.event-picker-button:focus-visible,.event-picker-list button:focus-visible {outline:2px solid #68745f;outline-offset:2px}
+.event-picker-button.is-invalid {border-color:#a74848}
+.event-picker-button:disabled {opacity:.65;cursor:default}
+.certificate-input-wrap--select:has(.event-picker-button)>i:first-child {top:29px}
+.event-picker-list {display:grid;gap:5px;margin-top:8px;padding:7px;border:1px solid #dce1d5;border-radius:17px;background:#fff;box-shadow:0 10px 24px rgba(63,74,60,.09);max-height:300px;overflow:auto}
+.event-picker-list button {display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;border-radius:11px;background:#fff;color:#333;text-align:left;font:inherit;font-size:15px;line-height:1.5;cursor:pointer;white-space:normal}
+.event-picker-list button span {flex:1;min-width:0;overflow-wrap:anywhere}
+.event-picker-list button i {color:#68745f;visibility:hidden}
+.event-picker-list button[aria-pressed=true] {background:#e6ebe1}
+.event-picker-list button[aria-pressed=true] i {visibility:visible}
+@media(hover:hover){.event-picker-list button:hover{background:#f0f2eb}}
+@media(max-width:767px){.event-picker-button,.event-picker-list button{font-size:16px}}
