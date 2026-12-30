@@ -2605,3 +2605,548 @@ span.course-title-lg {
     margin-top: 12px;
   }
 }
+.webinar-card .course-block p {
+  font-size: 16px;
+}
+
+
+/* ===== DIRECTOR SIGNATURE ===== */
+.contacts-signature {
+  position: relative;
+  width: min(190px, 100%);
+  height: clamp(76px, 9vw, 100px);
+  margin: 8px auto 0;
+}
+
+.contacts-signature img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(112px, 13vw, 150px);
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  opacity: 0.8;
+  display: block;
+}
+
+/* ===== DOCUMENT LINKS AND SIGNATURE ===== */
+.contact-legal-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+.contacts-signature-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 18px;
+  margin: 10px auto 0;
+}
+
+.contacts-signature-row .contacts-signature {
+  flex: 0 0 150px;
+  margin: 0;
+}
+
+.contacts-program-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 12px;
+  color: #536348;
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: left;
+  border-bottom: 1px solid rgba(83, 99, 72, .35);
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.contacts-program-link:hover {
+  border-color: currentColor;
+  color: var(--text);
+}
+
+/* All document arrows share a single 1px line weight. */
+.institute-arrow {
+  display: inline-block;
+  position: relative;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 12px;
+  color: inherit;
+}
+
+.institute-arrow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 1px;
+  height: 1px;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+.institute-arrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.institute-arrow--left {
+  transform: rotate(180deg);
+}
+
+.institute-arrow--down {
+  transform: rotate(90deg) scale(.8);
+}
+
+/* ===== INSTITUTE DOCUMENT PAGES ===== */
+.institute-page {
+  font-family: "Helvetica", Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--back);
+}
+
+.institute-page-inner {
+  width: min(100%, 1000px);
+  margin-inline: auto;
+}
+
+
+.institute-footer-nav a:hover {
+  color: #536348;
+}
+
+.institute-page-hero {
+  padding: 34px 24px 28px;
+  text-align: left;
+}
+
+.institute-page-hero .institute-page-inner {
+  border-bottom: 1px solid rgba(83, 99, 72, .22);
+  padding-bottom: 24px;
+}
+
+
+.institute-page-hero h1 {
+  max-width: 900px;
+  margin: 0 0 10px;
+  font-family: "HelveticaBold", Arial, sans-serif;
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.institute-page-hero p {
+  max-width: 840px;
+  margin: 0;
+  font-family: "Helvetica", Arial, sans-serif;
+  font-size: clamp(16px, 1.7vw, 19px);
+  line-height: 1.55;
+  color: #536348;
+}
+
+.institute-content {
+  padding: 0 24px clamp(36px, 5vw, 64px);
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.65;
+}
+
+.institute-content h2 {
+  margin: 0 0 18px;
+  font-family: "HelveticaBold", Arial, sans-serif;
+  font-size: clamp(23px, 2.7vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.institute-intro {
+  max-width: 850px;
+  margin: 0 0 28px;
+  text-align: left;
+}
+
+.institute-management {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.35fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.institute-role {
+  min-width: 0;
+  padding: 22px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+}
+
+.institute-role h3 {
+  margin-bottom: 12px;
+  font-family: "HelveticaBold", Arial, sans-serif;
+  font-size: clamp(17px, 1.7vw, 20px);
+  line-height: 1.35;
+  color: #536348;
+  overflow-wrap: break-word;
+}
+
+.institute-role p {
+  font-size: 16px;
+}
+
+.institute-project {
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.institute-project--department {
+  margin-bottom: 18px;
+}
+
+.institute-project h2 {
+  margin-bottom: 12px;
+}
+
+.institute-members {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+  margin: 18px 0;
+}
+
+.institute-members li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.institute-members li::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  flex: 0 0 14px;
+  background: var(--accent);
+}
+
+.institute-statement {
+  margin-top: 18px;
+  padding: clamp(20px, 3vw, 28px);
+  border-left: 2px solid var(--accent);
+  background: rgba(122, 138, 107, 0.10);
+}
+
+.institute-pdf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.institute-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid #718064;
+  border-radius: 6px;
+  background: transparent;
+  color: #536348;
+  font-size: 15px;
+  line-height: 1.3;
+  transition: background .2s ease, color .2s ease;
+}
+
+.institute-action--primary {
+  background: #718064;
+  color: #fff;
+}
+
+.institute-action:hover {
+  background: #536348;
+  color: #fff;
+}
+
+.institute-scans {
+  max-width: 100%;
+  margin-inline: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.institute-scan {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.institute-scan img {
+  width: 100%;
+  height: auto;
+}
+
+.institute-scan figcaption {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 13px;
+  color: #536348;
+}
+
+.institute-page-footer {
+  padding: 26px 24px;
+  border-top: 1px solid var(--border);
+  background: rgba(122, 138, 107, 0.06);
+}
+
+.institute-page-footer .institute-page-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.institute-footer-logo {
+  display: block;
+  width: 125px;
+}
+
+.institute-footer-nav {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 14px;
+}
+
+.institute-footer-nav [aria-current="page"] {
+  color: #536348;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.institute-page a:focus-visible,
+.contact-legal-link:focus-visible,
+.contacts-program-link:focus-visible {
+  outline: 2px solid #536348;
+  outline-offset: 4px;
+}
+
+@media (max-width: 800px) {
+  .institute-management {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 520px) {
+
+
+  .institute-page-hero {
+    padding: 25px 16px 20px;
+  }
+
+  .institute-page-hero .institute-page-inner {
+    padding-bottom: 19px;
+  }
+
+
+  .institute-content {
+    padding-inline: 16px;
+  }
+
+  .institute-members {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .institute-pdf-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .institute-scans {
+    gap: 12px;
+  }
+
+  .institute-page-footer .institute-page-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .institute-footer-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contacts-signature-row {
+    gap: 0 12px;
+  }
+
+  .contacts-signature-row .contacts-signature {
+    flex-basis: 125px;
+  }
+
+  .contacts-program-link {
+    font-size: 14px;
+    gap: 10px;
+  }
+}
+
+/* The secondary pages reuse the original homepage header and its media rules.
+   Keep the header shell open so the mobile navigation is never clipped. */
+.institute-header-shell.back {
+  overflow: visible;
+  z-index: 100;
+}
+
+.institute-header-shell.back::before,
+.institute-header-shell.back::after {
+  display: none;
+}
+
+.institute-page .institute-page-hero {
+  padding-top: 12px;
+}
+
+/* Compact, aligned footer signature and educational program. */
+.contacts-section.contacts-section--compact-footer {
+  padding-bottom: 40px;
+}
+
+.contacts-branding {
+  max-width: 1000px;
+  margin: 38px auto 0;
+  padding: 22px 0 0;
+  border-top: 1px solid rgba(83, 99, 72, .18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.contacts-branding .contacts-logo {
+  margin: 0;
+  width: min(220px, 100%);
+  flex: 0 1 220px;
+}
+
+.contacts-branding .contacts-logo img {
+  width: 100%;
+  max-width: 220px;
+  opacity: .85;
+  transform: none;
+}
+
+.contacts-branding .contacts-signature-row {
+  display: flex;
+  gap: 18px;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0;
+}
+
+.contacts-branding .contacts-signature {
+  flex: 0 0 114px;
+  width: 114px;
+  height: 72px;
+  margin: 0;
+}
+
+.contacts-branding .contacts-signature img {
+  width: 105px;
+}
+
+.contacts-branding .contacts-program-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 60px;
+  padding: 11px 19px;
+  border: 1px solid rgba(83, 99, 72, .18);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .78);
+  color: #536348;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.contacts-branding .contacts-program-link:hover {
+  border-color: #718064;
+  background: #fff;
+}
+
+.contacts-branding .contacts-program-link strong {
+  font-family: "HelveticaBold", Arial, sans-serif;
+}
+
+@media (max-width: 767px) {
+  .institute-page .institute-page-hero {
+    padding-top: 12px;
+  }
+
+  .contacts-section.contacts-section--compact-footer {
+    padding-bottom: 28px;
+  }
+
+  .contacts-branding {
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 24px;
+    padding-top: 22px;
+  }
+
+  .contacts-branding .contacts-logo {
+    flex: none;
+    width: 170px;
+  }
+
+  .contacts-branding .contacts-signature-row {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .contacts-branding .contacts-signature {
+    flex-basis: 100px;
+    width: 100px;
+  }
+
+  .contacts-branding .contacts-program-link {
+    max-width: 100%;
+    gap: 11px;
+    padding: 10px 14px;
+  }
+}
